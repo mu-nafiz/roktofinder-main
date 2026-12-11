@@ -11,6 +11,8 @@ import {
   X,
   Check,
   Sparkles,
+  Mail,
+  CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Navbar } from "@/components/Navbar";
@@ -144,35 +146,41 @@ function DashboardPage() {
 
   const [donationDialog, setDonationDialog] = useState(false);
   const [forgotOpen, setForgotOpen] = useState(false);
-  const [forgotPhone, setForgotPhone] = useState("");
-  const [forgotContact, setForgotContact] = useState("");
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotSent, setForgotSent] = useState(false);
   const [forgotSubmitting, setForgotSubmitting] = useState(false);
   const [newDonationDate, setNewDonationDate] = useState(new Date().toISOString().slice(0, 10));
 
   const submitForgot = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^01[3-9]\d{8}$/.test(forgotPhone)) {
-      toast.error("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন");
+    const cleanEmail = forgotEmail.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) {
+      toast.error("সঠিক ইমেইল ঠিকানা দিন (যেমন: name@gmail.com)");
       return;
     }
     setForgotSubmitting(true);
-    const { data, error } = await supabase.rpc("request_password_reset", {
-      _phone: forgotPhone,
-      _contact_info: forgotContact || null,
-    });
-    setForgotSubmitting(false);
-    if (error) {
-      toast.error("অনুরোধ পাঠানো যায়নি: " + error.message);
-      return;
+    try {
+      const res = await fetch("/api/forgot-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: cleanEmail }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        message?: string;
+      };
+      if (!res.ok || !json.ok) {
+        toast.error(json.error || "অনুরোধ পাঠানো যায়নি। আবার চেষ্টা করুন।");
+        return;
+      }
+      setForgotSent(true);
+      toast.success("পাসওয়ার্ড রিসেট লিঙ্ক আপনার ইমেইলে পাঠানো হয়েছে!");
+    } catch {
+      toast.error("নেটওয়ার্ক সমস্যা হয়েছে। আবার চেষ্টা করুন।");
+    } finally {
+      setForgotSubmitting(false);
     }
-    if (data === false) {
-      toast.error("এই নম্বর দিয়ে কোনো ডোনার নিবন্ধিত নয়");
-      return;
-    }
-    toast.success("✅ অনুরোধ পেয়েছি! যাচাই করে সম্ভব দ্রুততম সময়ে যোগাযোগ করব।");
-    setForgotOpen(false);
-    setForgotPhone("");
-    setForgotContact("");
   };
 
   const metrics = useMemo(() => (donor ? computeDonorMetrics(donor) : null), [donor]);
@@ -241,8 +249,11 @@ function DashboardPage() {
 
   const login = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!/^01[3-9]\d{8}$/.test(phone)) {
-      toast.error("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন");
+    const ident = phone.trim();
+    const isPhone = /^01[3-9]\d{8}$/.test(ident);
+    const isEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ident);
+    if (!isPhone && !isEmail) {
+      toast.error("সঠিক ১১ ডিজিটের মোবাইল নম্বর অথবা ইমেইল ঠিকানা দিন");
       return;
     }
     if (password.length < 6) {
@@ -251,7 +262,7 @@ function DashboardPage() {
     }
     setLoggingIn(true);
     const { data, error } = await supabase.rpc("donor_login", {
-      _phone: phone,
+      _phone: ident,
       _password: password,
     });
     setLoggingIn(false);
@@ -406,21 +417,20 @@ function DashboardPage() {
               </div>
               <h1 className="mt-4 text-3xl font-bold text-foreground">ডোনার ড্যাশবোর্ড</h1>
               <p className="mt-2 text-sm text-muted-foreground">
-                আপনার মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করুন।
+                আপনার মোবাইল নম্বর অথবা ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।
               </p>
             </div>
 
             <Card className="p-6 md:p-8">
               <form onSubmit={login} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="lphone">মোবাইল নম্বর</Label>
+                  <Label htmlFor="lphone">মোবাইল নম্বর বা ইমেইল</Label>
                   <Input
                     id="lphone"
-                    type="tel"
-                    placeholder="01XXXXXXXXX"
+                    type="text"
+                    placeholder="01XXXXXXXXX অথবা name@gmail.com"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    maxLength={11}
                     required
                     autoComplete="username"
                   />
@@ -473,10 +483,11 @@ function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      setForgotPhone(phone);
+                      setForgotSent(false);
+                      if (phone.includes("@")) setForgotEmail(phone.trim());
                       setForgotOpen(true);
                     }}
-                    className="text-xs font-medium text-primary hover:underline"
+                    className="text-xs font-medium text-primary hover:underline cursor-pointer"
                   >
                     পাসওয়ার্ড ভুলে গেছেন?
                   </button>
@@ -555,6 +566,23 @@ function DashboardPage() {
               settings={settings}
               onSettingsChange={setSettings}
               onAvailabilityToggle={(v) => quickUpdate({ is_available: v })}
+              onUpdateEmail={async (newEmail) => {
+                if (!sessionToken) return false;
+                const { error } = await supabase.rpc("update_donor_email", {
+                  _token: sessionToken,
+                  _email: newEmail,
+                });
+                if (error) {
+                  if (error.code === "23505" || /duplicate|unique/i.test(error.message)) {
+                    toast.error("এই ইমেইলটি অন্য অ্যাকাউন্টে ব্যবহৃত হচ্ছে");
+                  } else {
+                    toast.error("ইমেইল সেভ ব্যর্থ: " + error.message);
+                  }
+                  return false;
+                }
+                toast.success("রিকভারি ইমেইল সফলভাবে সংরক্ষিত হয়েছে ✓");
+                return true;
+              }}
               saving={saving}
             />
           </div>
@@ -595,53 +623,79 @@ function DashboardPage() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={forgotOpen} onOpenChange={setForgotOpen}>
+      <Dialog
+        open={forgotOpen}
+        onOpenChange={(open) => {
+          setForgotOpen(open);
+          if (!open) {
+            setForgotSent(false);
+          }
+        }}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Lock className="h-5 w-5 text-primary" />
-              পাসওয়ার্ড রিসেট অনুরোধ
+              <Mail className="h-5 w-5 text-primary" />
+              পাসওয়ার্ড রিসেট করুন
             </DialogTitle>
             <DialogDescription>
-              আপনার নিবন্ধিত মোবাইল নম্বর দিন। আমরা যাচাই করে সম্ভব দ্রুততম সময়ে নতুন পাসওয়ার্ড
-              আপনার নম্বরে / ইমেইলে পাঠিয়ে দেব ইনশাআল্লাহ।
+              আপনার নিবন্ধিত ইমেইল ঠিকানা দিন। আমরা আপনার ইনবক্সে পাসওয়ার্ড পরিবর্তনের একটি নিরাপদ
+              লিঙ্ক পাঠিয়ে দেব।
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={submitForgot} className="space-y-3 py-2">
-            <div className="space-y-2">
-              <Label htmlFor="fphone">নিবন্ধিত মোবাইল নম্বর *</Label>
-              <Input
-                id="fphone"
-                type="tel"
-                placeholder="01XXXXXXXXX"
-                value={forgotPhone}
-                onChange={(e) => setForgotPhone(e.target.value)}
-                maxLength={11}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="fcontact">বিকল্প যোগাযোগ (ঐচ্ছিক)</Label>
-              <Input
-                id="fcontact"
-                type="text"
-                placeholder="ইমেইল বা WhatsApp নম্বর"
-                value={forgotContact}
-                onChange={(e) => setForgotContact(e.target.value)}
-              />
-              <p className="text-[11px] text-muted-foreground">
-                জরুরি না হলে আমরা এই মোবাইল নম্বরেই কল/SMS করব।
-              </p>
-            </div>
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setForgotOpen(false)}>
-                বাতিল
+
+          {forgotSent ? (
+            <div className="space-y-4 py-3 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600">
+                <CheckCircle2 className="h-6 w-6" />
+              </div>
+              <div className="space-y-1.5">
+                <h3 className="text-base font-bold text-foreground">রিসেট লিঙ্ক পাঠানো হয়েছে!</h3>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  <span className="font-semibold text-foreground">{forgotEmail}</span> ঠিকানায় একটি
+                  ইমেইল পাঠানো হয়েছে। ইনবক্সে না পেলে Spam/Promotions ফোল্ডার চেক করুন এবং ৩০
+                  মিনিটের মধ্যে লিঙ্কে ক্লিক করুন।
+                </p>
+              </div>
+              <Button
+                type="button"
+                className="w-full"
+                onClick={() => {
+                  setForgotOpen(false);
+                  setForgotSent(false);
+                  setForgotEmail("");
+                }}
+              >
+                ঠিক আছে
               </Button>
-              <Button type="submit" disabled={forgotSubmitting}>
-                {forgotSubmitting ? "পাঠানো হচ্ছে..." : "অনুরোধ পাঠান"}
-              </Button>
-            </DialogFooter>
-          </form>
+            </div>
+          ) : (
+            <form onSubmit={submitForgot} className="space-y-3 py-2">
+              <div className="space-y-2">
+                <Label htmlFor="femail">নিবন্ধিত ইমেইল ঠিকানা *</Label>
+                <Input
+                  id="femail"
+                  type="email"
+                  placeholder="name@gmail.com"
+                  value={forgotEmail}
+                  onChange={(e) => setForgotEmail(e.target.value)}
+                  required
+                  autoComplete="email"
+                />
+                <p className="text-[11px] text-muted-foreground">
+                  লিঙ্কটিতে ক্লিক করে সাথে সাথেই নতুন পাসওয়ার্ড সেট করতে পারবেন।
+                </p>
+              </div>
+              <DialogFooter>
+                <Button type="button" variant="outline" onClick={() => setForgotOpen(false)}>
+                  বাতিল
+                </Button>
+                <Button type="submit" disabled={forgotSubmitting}>
+                  {forgotSubmitting ? "পাঠানো হচ্ছে..." : "রিসেট লিঙ্ক পাঠান"}
+                </Button>
+              </DialogFooter>
+            </form>
+          )}
         </DialogContent>
       </Dialog>
 

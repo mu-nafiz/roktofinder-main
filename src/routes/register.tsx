@@ -17,6 +17,7 @@ import {
   LogIn,
   ArrowRight,
   Quote,
+  Mail,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Navbar } from "@/components/Navbar";
@@ -75,6 +76,7 @@ const schema = z.object({
     .string()
     .trim()
     .regex(/^01[3-9]\d{8}$/, "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 01712345678)"),
+  email: z.string().trim().toLowerCase().email("সঠিক ইমেইল ঠিকানা দিন (যেমন: name@gmail.com)"),
   password: z
     .string()
     .min(6, "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে")
@@ -96,6 +98,7 @@ function RegisterPage() {
   const [form, setForm] = useState({
     name: "",
     phone: "",
+    email: "",
     password: "",
     blood_group: "" as BloodGroup | "",
     address: "কেওয়াটখালি, ময়মনসিংহ",
@@ -143,11 +146,16 @@ function RegisterPage() {
       _is_available: parsed.data.is_available,
       _latitude: coords?.lat ?? null,
       _longitude: coords?.lng ?? null,
+      _email: parsed.data.email,
     });
     setLoading(false);
     if (error) {
       if (error.code === "23505" || /duplicate|unique/i.test(error.message)) {
-        toast.error("এই মোবাইল নম্বরটি ইতিমধ্যে নিবন্ধিত");
+        if (/email/i.test(error.message)) {
+          toast.error("এই ইমেইল ঠিকানাটি ইতিমধ্যে নিবন্ধিত");
+        } else {
+          toast.error("এই মোবাইল নম্বরটি ইতিমধ্যে নিবন্ধিত");
+        }
       } else {
         toast.error("নিবন্ধন ব্যর্থ: " + error.message);
       }
@@ -348,6 +356,29 @@ function RegisterPage() {
                   />
                   <p className="text-[11px] text-muted-foreground">
                     যে নম্বরে জরুরি প্রয়োজনে কল ও WhatsApp উভয়ই পাওয়া যাবে।
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="email" className="text-xs font-bold text-foreground">
+                    ইমেইল ঠিকানা * (পাসওয়ার্ড রিকভারির জন্য)
+                  </Label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="name@gmail.com"
+                      value={form.email}
+                      onChange={(e) => update("email", e.target.value)}
+                      required
+                      autoComplete="email"
+                      className="h-11 rounded-xl pl-10"
+                    />
+                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    কখনো পাসওয়ার্ড ভুলে গেলে এই ইমেইলে রিসেট লিঙ্ক পাঠানো হবে (সাইটে প্রদর্শিত হবে
+                    না)।
                   </p>
                 </div>
 

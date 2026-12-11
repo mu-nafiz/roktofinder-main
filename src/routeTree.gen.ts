@@ -22,6 +22,7 @@ import { Route as HospitalsRouteImport } from './routes/hospitals'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RadarRouteImport } from './routes/radar'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StatsRouteImport } from './routes/stats'
@@ -30,6 +31,7 @@ import { Route as AdminAdminsRouteImport } from './routes/admin.admins'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
 import { Route as AdminDonorsRouteImport } from './routes/admin.donors'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as ApiForgotPasswordRouteImport } from './routes/api.forgot-password'
 import { Route as VerifyIdRouteImport } from './routes/verify.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -97,6 +99,11 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -137,6 +144,11 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AdminRoute,
 } as any)
+const ApiForgotPasswordRoute = ApiForgotPasswordRouteImport.update({
+  id: '/api/forgot-password',
+  path: '/api/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerifyIdRoute = VerifyIdRouteImport.update({
   id: '/verify/$id',
   path: '/verify/$id',
@@ -157,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/radar': typeof RadarRoute
   '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stats': typeof StatsRoute
@@ -164,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/donors': typeof AdminDonorsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/api/forgot-password': typeof ApiForgotPasswordRoute
   '/verify/$id': typeof VerifyIdRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -180,6 +194,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/radar': typeof RadarRoute
   '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stats': typeof StatsRoute
@@ -187,6 +202,7 @@ export interface FileRoutesByTo {
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/donors': typeof AdminDonorsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/api/forgot-password': typeof ApiForgotPasswordRoute
   '/verify/$id': typeof VerifyIdRoute
   '/admin': typeof AdminIndexRoute
 }
@@ -205,6 +221,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/radar': typeof RadarRoute
   '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stats': typeof StatsRoute
@@ -212,6 +229,7 @@ export interface FileRoutesById {
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/donors': typeof AdminDonorsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/api/forgot-password': typeof ApiForgotPasswordRoute
   '/verify/$id': typeof VerifyIdRoute
   '/admin/': typeof AdminIndexRoute
 }
@@ -231,6 +249,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/radar'
     | '/register'
+    | '/reset-password'
     | '/search'
     | '/sitemap.xml'
     | '/stats'
@@ -238,6 +257,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/donors'
     | '/admin/login'
+    | '/api/forgot-password'
     | '/verify/$id'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
@@ -254,6 +274,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/radar'
     | '/register'
+    | '/reset-password'
     | '/search'
     | '/sitemap.xml'
     | '/stats'
@@ -261,6 +282,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/donors'
     | '/admin/login'
+    | '/api/forgot-password'
     | '/verify/$id'
     | '/admin'
   id:
@@ -278,6 +300,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/radar'
     | '/register'
+    | '/reset-password'
     | '/search'
     | '/sitemap.xml'
     | '/stats'
@@ -285,6 +308,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/donors'
     | '/admin/login'
+    | '/api/forgot-password'
     | '/verify/$id'
     | '/admin/'
   fileRoutesById: FileRoutesById
@@ -303,9 +327,11 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RadarRoute: typeof RadarRoute
   RegisterRoute: typeof RegisterRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatsRoute: typeof StatsRoute
+  ApiForgotPasswordRoute: typeof ApiForgotPasswordRoute
   VerifyIdRoute: typeof VerifyIdRoute
 }
 
@@ -402,6 +428,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/search': {
       id: '/search'
       path: '/search'
@@ -458,6 +491,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/api/forgot-password': {
+      id: '/api/forgot-password'
+      path: '/api/forgot-password'
+      fullPath: '/api/forgot-password'
+      preLoaderRoute: typeof ApiForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verify/$id': {
       id: '/verify/$id'
       path: '/verify/$id'
@@ -500,9 +540,11 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RadarRoute: RadarRoute,
   RegisterRoute: RegisterRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatsRoute: StatsRoute,
+  ApiForgotPasswordRoute: ApiForgotPasswordRoute,
   VerifyIdRoute: VerifyIdRoute,
 }
 export const routeTree = rootRouteImport
