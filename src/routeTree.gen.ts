@@ -33,6 +33,7 @@ import { Route as AdminDonorsRouteImport } from './routes/admin.donors'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as ApiForgotPasswordRouteImport } from './routes/api.forgot-password'
 import { Route as VerifyIdRouteImport } from './routes/verify.$id'
+import { Route as ApiAdminSendResetLinkRouteImport } from './routes/api.admin.send-reset-link'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -154,6 +155,11 @@ const VerifyIdRoute = VerifyIdRouteImport.update({
   path: '/verify/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAdminSendResetLinkRoute = ApiAdminSendResetLinkRouteImport.update({
+  id: '/api/admin/send-reset-link',
+  path: '/api/admin/send-reset-link',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -180,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/api/forgot-password': typeof ApiForgotPasswordRoute
   '/verify/$id': typeof VerifyIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/admin/send-reset-link': typeof ApiAdminSendResetLinkRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -205,6 +212,7 @@ export interface FileRoutesByTo {
   '/api/forgot-password': typeof ApiForgotPasswordRoute
   '/verify/$id': typeof VerifyIdRoute
   '/admin': typeof AdminIndexRoute
+  '/api/admin/send-reset-link': typeof ApiAdminSendResetLinkRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -232,6 +240,7 @@ export interface FileRoutesById {
   '/api/forgot-password': typeof ApiForgotPasswordRoute
   '/verify/$id': typeof VerifyIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/api/admin/send-reset-link': typeof ApiAdminSendResetLinkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -260,6 +269,7 @@ export interface FileRouteTypes {
     | '/api/forgot-password'
     | '/verify/$id'
     | '/admin/'
+    | '/api/admin/send-reset-link'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -285,6 +295,7 @@ export interface FileRouteTypes {
     | '/api/forgot-password'
     | '/verify/$id'
     | '/admin'
+    | '/api/admin/send-reset-link'
   id:
     | '__root__'
     | '/'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/api/forgot-password'
     | '/verify/$id'
     | '/admin/'
+    | '/api/admin/send-reset-link'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -333,6 +345,7 @@ export interface RootRouteChildren {
   StatsRoute: typeof StatsRoute
   ApiForgotPasswordRoute: typeof ApiForgotPasswordRoute
   VerifyIdRoute: typeof VerifyIdRoute
+  ApiAdminSendResetLinkRoute: typeof ApiAdminSendResetLinkRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -505,6 +518,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VerifyIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/admin/send-reset-link': {
+      id: '/api/admin/send-reset-link'
+      path: '/api/admin/send-reset-link'
+      fullPath: '/api/admin/send-reset-link'
+      preLoaderRoute: typeof ApiAdminSendResetLinkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -546,6 +566,7 @@ const rootRouteChildren: RootRouteChildren = {
   StatsRoute: StatsRoute,
   ApiForgotPasswordRoute: ApiForgotPasswordRoute,
   VerifyIdRoute: VerifyIdRoute,
+  ApiAdminSendResetLinkRoute: ApiAdminSendResetLinkRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

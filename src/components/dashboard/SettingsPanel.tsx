@@ -120,10 +120,15 @@ export function SettingsPanel({
           <div className="flex-1 space-y-1.5">
             <Label
               htmlFor="recovery-email"
-              className="flex items-center gap-1.5 text-xs font-semibold"
+              className="flex flex-wrap items-center gap-1.5 text-xs font-semibold"
             >
               <Mail className="h-3.5 w-3.5 text-primary" />
-              রিকভারি ইমেইল যুক্ত বা পরিবর্তন করুন
+              <span>রিকভারি ইমেইল যুক্ত বা পরিবর্তন করুন</span>
+              {donor.email ? (
+                <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+                  বর্তমান: {donor.email}
+                </span>
+              ) : null}
             </Label>
             <Input
               id="recovery-email"

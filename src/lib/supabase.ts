@@ -69,18 +69,15 @@ export const MYMENSINGH_AREAS: string[] = [
 ];
 
 /** Derived, privacy-safe availability freshness state (from donors_public) */
-export type AvailabilityState =
-  | "fresh"
-  | "stale"
-  | "unconfirmed"
-  | "inactive"
-  | "unavailable";
+export type AvailabilityState = "fresh" | "stale" | "unconfirmed" | "inactive" | "unavailable";
 
 export interface Donor {
   id: string;
   name: string;
   /** null when the donor has hidden their number (enforced server-side) */
   phone: string | null;
+  /** Private recovery/login email — returned only to the logged-in donor, never in donors_public */
+  email?: string | null;
   blood_group: BloodGroup;
   address: string;
   area: string | null;
@@ -103,7 +100,6 @@ export interface Donor {
   /** Days since the record's information was last updated (directory donors) */
   info_updated_days_ago?: number | null;
 }
-
 
 export interface UserCoords {
   lat: number;
@@ -142,10 +138,7 @@ export function getUserLocation(opts?: { forceFresh?: boolean }): Promise<UserCo
         const lng = Math.round(pos.coords.longitude * 1000) / 1000;
         const coords = { lat, lng };
         try {
-          localStorage.setItem(
-            GPS_CACHE_KEY,
-            JSON.stringify({ ...coords, ts: Date.now() }),
-          );
+          localStorage.setItem(GPS_CACHE_KEY, JSON.stringify({ ...coords, ts: Date.now() }));
         } catch {
           /* ignore */
         }
@@ -160,7 +153,7 @@ export function getUserLocation(opts?: { forceFresh?: boolean }): Promise<UserCo
 export function formatDistanceBn(km: number | null | undefined): string | null {
   if (km === null || km === undefined || Number.isNaN(km)) return null;
   if (km < 1) {
-    const meters = Math.max(50, Math.round(km * 1000 / 50) * 50);
+    const meters = Math.max(50, Math.round((km * 1000) / 50) * 50);
     return `${toBnNum(meters)} মিটার দূরে`;
   }
   const rounded = km < 10 ? km.toFixed(1) : Math.round(km).toString();
