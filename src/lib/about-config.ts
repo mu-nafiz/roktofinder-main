@@ -28,8 +28,8 @@ export interface FounderSocialLinks {
 
 export const founderSocialLinks: FounderSocialLinks = {
   whatsapp: "https://wa.me/8801540380805",
-  linkedin: "https://www.linkedin.com/in/nafiz-ai/",
-  github: "https://github.com/nafiz-ai-ml/roktofinder-main",
+  linkedin: "https://www.linkedin.com/in/mu-nafiz/",
+  github: "https://github.com/mu-nafiz/roktofinder-main",
   x: "https://x.com/MUHAMMADNA70418",
   portfolio: "https://muhammad-nafiz.vercel.app/",
 };
@@ -37,7 +37,7 @@ export const founderSocialLinks: FounderSocialLinks = {
 export const founderInfo = {
   name: "Muhammad Nafiz",
   nameBn: "মুহাম্মদ নাফিজ",
-  title: "Founder | Web Application Developer | AI/ML Engineer in Training",
+  title: "Founder | AI Agent & Automation Developer | Computer Vision Engineer in Training",
   titleBn: "প্রতিষ্ঠাতা ও ডেভেলপার",
   location: "Mymensingh, Bangladesh",
   locationBn: "ময়মনসিংহ, বাংলাদেশ",
@@ -45,9 +45,9 @@ export const founderInfo = {
   imageAlt: "Muhammad Nafiz — Founder of RoktoFinder",
   // English Biography: displayed exactly as confirmed, do not translate
   biography: [
-    "Muhammad Nafiz is an independent founder and web application developer passionate about building digital products that solve real-world problems. He is the founder of RoktoFinder and is continuously exploring and developing new ideas through technology and entrepreneurship.",
-    "Alongside building web applications, Nafiz is pursuing his journey toward becoming an AI/ML Engineer. He has completed his foundational learning in Python and Machine Learning and is currently exploring Deep Learning. His learning roadmap includes Natural Language Processing (NLP), Computer Vision, Generative AI, Transformers, and AI Agent Development.",
-    "He believes in continuous learning, practical problem-solving, and using technology to create meaningful impact.",
+    "Muhammad Nafiz is an independent founder and AI Agent & Automation Developer passionate about building intelligent digital products that solve real-world problems. He is the founder of RoktoFinder and continuously explores innovative ways to combine technology, automation, and entrepreneurship to create practical solutions.",
+    "With a strong foundation in Python and Machine Learning, Nafiz is actively advancing his expertise in Deep Learning as a Computer Vision Engineer in Training. His technical focus spans AI agent workflows, intelligent automation, Natural Language Processing (NLP), Generative AI, Transformers, and Computer Vision.",
+    "He believes in continuous learning, hands-on problem-solving, and leveraging emerging AI technologies to build meaningful, real-world impact.",
   ],
   socialLinks: founderSocialLinks,
 };

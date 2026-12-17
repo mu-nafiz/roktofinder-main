@@ -223,11 +223,11 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             {/* WhatsApp */}
             <a
-              href="https://wa.me/8801540380805"
+              href="https://wa.me/8801963151076"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              title="WhatsApp: +8801540380805"
+              title="WhatsApp: +8801963151076"
               className="group/social flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-transparent hover:bg-gradient-to-br hover:from-primary hover:to-[oklch(0.5_0.24_20)] hover:text-primary-foreground hover:shadow-[0_8px_20px_-6px_oklch(0.58_0.22_27/0.5)]"
             >
               <WhatsAppIcon className="h-4 w-4 transition-transform group-hover/social:scale-110" />
@@ -235,7 +235,7 @@ export function Footer() {
 
             {/* LinkedIn */}
             <a
-              href="https://www.linkedin.com/in/nafiz-ai/"
+              href="https://www.linkedin.com/company/roktofinder"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -245,21 +245,9 @@ export function Footer() {
               <Linkedin className="h-4 w-4 transition-transform group-hover/social:scale-110" />
             </a>
 
-            {/* X (formerly Twitter) */}
-            <a
-              href="https://x.com/MUHAMMADNA70418"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X (Twitter)"
-              title="X (Twitter)"
-              className="group/social flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-muted-foreground transition-all hover:-translate-y-0.5 hover:border-transparent hover:bg-gradient-to-br hover:from-primary hover:to-[oklch(0.5_0.24_20)] hover:text-primary-foreground hover:shadow-[0_8px_20px_-6px_oklch(0.58_0.22_27/0.5)]"
-            >
-              <XIcon className="h-3.5 w-3.5 transition-transform group-hover/social:scale-110" />
-            </a>
-
             {/* GitHub */}
             <a
-              href="https://github.com/nafiz-ai-ml/roktofinder-main"
+              href="https://github.com/mu-nafiz/roktofinder-main"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
